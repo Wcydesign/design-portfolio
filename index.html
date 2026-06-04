@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王晨阳 | 建筑师 &amp; 室内设计师</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --bg2: #141417;
+      --bg3: #1c1c21;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0eeea;
+      --text2: #9a9897;
+      --text3: #5e5d5b;
+      --accent: #c8a96e;
+      --accent2: #e8c98a;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(13,13,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text2);
+      font-size: 14px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-noise {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,169,110,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(120,100,200,0.04) 0%, transparent 60%);
+    }
+    .hero-eyebrow {
+      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 20px; position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      position: relative; z-index: 1;
+      color: var(--text);
+    }
+    h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+    .hero-sub {
+      margin-top: 28px;
+      max-width: 500px;
+      color: var(--text2);
+      font-size: 17px;
+      line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+    .hero-cta {
+      margin-top: 48px;
+      display: flex; gap: 16px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: #0d0d0f;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-block;
+      padding: 14px 32px;
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--text2); transform: translateY(-1px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 5%; z-index: 1;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text3); font-size: 12px; letter-spacing: 0.08em;
+    }
+    .scroll-line {
+      width: 1px; height: 48px; background: linear-gradient(to bottom, var(--text3), transparent);
+    }
+
+    /* ─── SECTION ─── */
+    section { padding: 100px 5%; }
+    .section-header {
+      display: flex; align-items: baseline; gap: 16px;
+      margin-bottom: 56px;
+    }
+    .section-num {
+      font-size: 12px; letter-spacing: 0.1em; color: var(--accent);
+    }
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .section-line {
+      flex: 1; height: 1px; background: var(--border); margin-left: 24px;
+    }
+
+    /* ─── WORKS ─── */
+    #works { background: var(--bg2); }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .work-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+    .work-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+
+    .work-card.large  { grid-column: span 7; }
+    .work-card.medium { grid-column: span 5; }
+    .work-card.small  { grid-column: span 3; }
+
+    .work-thumb {
+      width: 100%; aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+    }
+    .work-thumb-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: var(--text3);
+      transition: transform 0.4s ease;
+    }
+    .work-card:hover .work-thumb-inner { transform: scale(1.04); }
+    .work-thumb-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 各项目色彩主题 */
+    .t1 { background: #1a1520; }
+    .t2 { background: #0f1c1a; }
+    .t3 { background: #1c1a0f; }
+    .t4 { background: #181520; }
+    .t5 { background: #0f1520; }
+    .t6 { background: #1a1a1a; }
+
+    .mock-ui {
+      width: 80%; max-width: 360px;
+      padding: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+    }
+    .mock-bar { height: 8px; border-radius: 4px; margin-bottom: 10px; }
+    .mock-bar.w100 { width: 100%; }
+    .mock-bar.w70  { width: 70%; }
+    .mock-bar.w50  { width: 50%; }
+    .mock-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px;
+    }
+    .mock-cell {
+      height: 36px; border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .work-info { padding: 20px 22px 22px; }
+    .work-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--border-hover);
+      color: var(--text3);
+    }
+    .work-title {
+      font-size: 17px; font-weight: 600;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .work-desc { font-size: 13px; color: var(--text2); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text h3 {
+      font-size: 22px; font-weight: 600;
+      margin-bottom: 20px; color: var(--text);
+    }
+    .about-text p {
+      font-size: 16px; color: var(--text2); line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 36px; font-weight: 700; color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; }
+    .about-visual {
+      position: relative;
+    }
+    .avatar-wrap {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .avatar-badge {
+      position: absolute; bottom: -16px; right: -16px;
+      background: var(--accent);
+      color: #0d0d0f;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 13px; font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--bg2); }
+    .skills-layout {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 64px;
+    }
+    .skills-nav { display: flex; flex-direction: column; gap: 4px; }
+    .skill-tab {
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 14px; color: var(--text2);
+      cursor: pointer; transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .skill-tab.active {
+      background: var(--bg3);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .skill-tab:hover:not(.active) { color: var(--text); }
+    .skill-panel { display: none; }
+    .skill-panel.active { display: block; }
+    .skill-panel h4 {
+      font-size: 18px; font-weight: 600; margin-bottom: 8px;
+      color: var(--text);
+    }
+    .skill-panel p { color: var(--text2); font-size: 14px; margin-bottom: 28px; }
+    .skill-bars { display: flex; flex-direction: column; gap: 16px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .tool-item { text-align: center; }
+    .tool-item img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
+    .tool-item span { display: block; margin-top: 8px; font-size: 12px; color: var(--text2); }
+    .skill-item {}
+    .skill-item-header {
+      display: flex; justify-content: space-between;
+      font-size: 13px; margin-bottom: 8px;
+    }
+    .skill-name { color: var(--text2); }
+    .skill-pct { color: var(--text3); }
+    .skill-track {
+      height: 4px; border-radius: 2px;
+      background: var(--bg3);
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; border-radius: 2px;
+      background: var(--accent);
+      width: 0;
+      transition: width 1s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-left h2 { margin-bottom: 16px; }
+    .contact-left p { color: var(--text2); font-size: 16px; line-height: 1.8; margin-bottom: 36px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--border-hover); }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--bg2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .contact-form {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+    .contact-form h3 { font-size: 18px; margin-bottom: 24px; color: var(--text); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; color: var(--text3); letter-spacing: 0.06em; }
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #0d0d0f;
+      border: none;
+      border-radius: 100px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .form-submit:hover { background: var(--accent2); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 5%;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 13px; color: var(--text3); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      .work-card.large, .work-card.medium, .work-card.small {
+        grid-column: span 12;
+      }
+      #about, #contact, .skills-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-visual { display: none; }
+      .tool-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 4%; }
+      .nav-links { gap: 20px; }
+      section { padding: 72px 4%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">王晨阳<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#works">作品</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-noise"></div>
+    <p class="hero-eyebrow">建筑师 &amp; 室内设计师</p>
+    <h1>用设计<br/>讲述<span class="highlight">故事</span></h1>
+    <p class="hero-sub">
+      专注于澳大利亚及新西兰的商业空间设计。<br/>
+      将空间美学与功能需求深度融合，创造令人难忘的场所体验。
+    </p>
+    <div class="hero-cta">
+      <a href="#works" class="btn-primary">查看作品集</a>
+      <a href="#contact" class="btn-secondary">与我联系</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>向下探索</span>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>精选作品</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="works-grid">
+
+      <!-- 大卡片 -->
+      <a href="footwear.html" class="work-card large">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t1">
+            <img src="img_footwear.png" alt="鞋履旗舰店设计"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag">鞋履零售</span>
+            <span class="tag">旗舰店设计</span>
+          </div>
+          <p class="work-title">鞋履</p>
+          <p class="work-desc">知名鞋履品牌旗舰店空间设计，以产品展陈为核心，强化品牌沉浸式体验。</p>
+        </div>
+      </a>
+
+      <!-- 中卡片 -->
+      <a href="dining.html" class="work-card medium">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t2">
+            <img src="img_dining.jpg" alt="餐饮空间设计"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags">
+            <span class="tag">餐饮空间</span>
+            <span class="tag">商业设计</span>
+          </div>
+          <p class="work-title">餐饮</p>
+          <p class="work-desc">澳大利亚高端餐厅全案空间设计，融合本地材料与东方美学，打造独特用餐体验。</p>
+        </div>
+      </a>
+
+      <!-- 四小卡片 -->
+      <a href="retail.html" class="work-card small">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t3">
+            <img src="img_supermarket.png" alt="零售空间设计"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags"><span class="tag">零售空间</span></div>
+          <p class="work-title">零售</p>
+          <p class="work-desc">大型商超室内规划与导视系统设计，优化消费者动线与购物体验。</p>
+        </div>
+      </a>
+
+      <a href="residential.html" class="work-card small">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t4">
+            <img src="img_residential.jpg" alt="居住空间设计"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags"><span class="tag">居住空间</span></div>
+          <p class="work-title">居住</p>
+          <p class="work-desc">澳大利亚本土住宅全案设计，从空间规划到软装陈设，呈现精致居住美学。</p>
+        </div>
+      </a>
+
+      <a href="architecture.html" class="work-card small">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t5">
+            <img src="img_architecture.jpg" alt="建筑设计"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags"><span class="tag">建筑设计</span></div>
+          <p class="work-title">建筑</p>
+          <p class="work-desc">澳大利亚居住建筑方案设计，融合本地规范与现代建筑语言。</p>
+        </div>
+      </a>
+
+      <a href="more.html" class="work-card small">
+        <div class="work-thumb">
+          <div class="work-thumb-inner t6">
+            <img src="img_more.jpg" alt="更多类型"/>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-tags"><span class="tag">多元项目</span></div>
+          <p class="work-title">更多类型</p>
+          <p class="work-desc">涵盖医疗、办公、教育等多元空间类型设计案例。</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <div class="section-header" style="margin-bottom:36px;">
+        <span class="section-num">02</span>
+        <h2>关于我</h2>
+      </div>
+      <h3>用空间讲述故事</h3>
+      <p>
+        我是一名专注于澳大利亚及新西兰商业空间设计的建筑师与室内设计师，毕业于河南大学，拥有 6 年
+        为知名零售、餐饮及品牌旗舰店提供全案设计服务的经验。我相信优秀的空间设计
+        不只是视觉呈现——它应该引导动线、强化品牌、激发消费者情感共鸣。
+      </p>
+      <p>
+        我擅长从品牌战略出发，深度理解商业诉求，将空间美学、材料语言与功能逻辑
+        融为一体，为每一个项目打造独一无二的场所精神。
+      </p>
+      <div class="about-stats" style="margin-top:40px;">
+        <div class="stat-card">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">年从业经验</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">120+</div>
+          <div class="stat-label">完成项目</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="font-size:22px; padding-top:6px;">UGG · APM<br/>通利等</div>
+          <div class="stat-label">服务品牌</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="avatar-wrap">
+        <img src="profile.jpg" alt="王晨阳"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>技能专长</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="skills-nav" id="skillTabs">
+        <div class="skill-tab active" data-tab="commercial">商业空间设计</div>
+        <div class="skill-tab" data-tab="residential">居住空间设计</div>
+        <div class="skill-tab" data-tab="exhibition">展示空间设计</div>
+        <div class="skill-tab" data-tab="architecture">建筑设计</div>
+        <div class="skill-tab" data-tab="tools">工具</div>
+      </div>
+      <div>
+        <div class="skill-panel active" id="panel-commercial">
+          <h4>商业空间设计</h4>
+          <p>零售、餐饮、旗舰店等商业场所的全案空间设计</p>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">零售店铺设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="96"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">餐饮空间设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">品牌旗舰店</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="93"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">办公空间设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-panel" id="panel-residential">
+          <h4>居住空间设计</h4>
+          <p>高端住宅、公寓及度假物业的室内设计解决方案</p>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">高端住宅设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">空间规划布局</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">材料与陈设选配</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">照明设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-panel" id="panel-exhibition">
+          <h4>展示空间设计</h4>
+          <p>展览馆、艺术装置及品牌体验空间设计</p>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">展览展示设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="87"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">品牌体验空间</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="93"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">装置艺术设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">视觉导向系统</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-panel" id="panel-architecture">
+          <h4>建筑设计</h4>
+          <p>中小型建筑方案设计与澳新市场本地化实施</p>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">建筑方案设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">节能设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">绿色建筑设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header"><span class="skill-name">海绵城市设计</span></div>
+              <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-panel" id="panel-tools">
+          <h4>设计工具</h4>
+          <p>日常工作中使用的主流设计与建模软件</p>
+          <div class="tool-grid">
+            <div class="tool-item"><img src="vw.png" alt="Vectorworks"/><span>Vectorworks</span></div>
+            <div class="tool-item"><img src="ai.png" alt="Illustrator"/><span>Illustrator</span></div>
+            <div class="tool-item"><img src="max.png" alt="3ds Max"/><span>3ds Max</span></div>
+            <div class="tool-item"><img src="pr.png" alt="Premiere"/><span>Premiere</span></div>
+            <div class="tool-item"><img src="ps.png" alt="Photoshop"/><span>Photoshop</span></div>
+            <div class="tool-item"><img src="su.png" alt="SketchUp"/><span>SketchUp</span></div>
+            <div class="tool-item"><img src="cad.png" alt="AutoCAD"/><span>AutoCAD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--bg2);">
+    <div class="contact-left">
+      <div class="section-header" style="margin-bottom:24px;">
+        <span class="section-num">04</span>
+        <h2>联系我</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:954832306@qq.com" class="contact-link">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:2px;">邮件</div>
+            <div>954832306@qq.com</div>
+          </div>
+        </a>
+        <a href="tel:15225095932" class="contact-link">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:2px;">电话</div>
+            <div>15225095932</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-icon">▲</div>
+          <div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:2px;">微信</div>
+            <div>15225095932</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 · 王晨阳 · 建筑师 &amp; 室内设计师</p>
+    <p style="color:var(--text3);">澳大利亚 &amp; 新西兰 商业空间设计</p>
+  </footer>
+
+  <script>
+    // Skill tabs
+    document.getElementById('skillTabs').addEventListener('click', function(e) {
+      const tab = e.target.closest('.skill-tab');
+      if (!tab) return;
+      document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.skill-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.getElementById('panel-' + tab.dataset.tab);
+      if (!panel) return;
+      panel.classList.add('active');
+      animateBars(panel);
+    });
+
+    function animateBars(container) {
+      container.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = '0';
+        requestAnimationFrame(() => {
+          setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 50);
+        });
+      });
+    }
+
+    // Intersection observer for skill bars
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const active = document.querySelector('.skill-panel.active');
+          if (active) animateBars(active);
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) obs.observe(skillsSection);
+
+    // Nav active state
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--text)' : '';
+      });
+    });
+
+  </script>
+</body>
+</html>
